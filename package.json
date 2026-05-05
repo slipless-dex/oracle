@@ -1,0 +1,11 @@
+{
+  "name": "@slipless/oracle",
+  "version": "0.1.0",
+  "description": "On-chain price oracle for Slipless: TWAP, EMA, Chainlink adapter. Solidity contracts.",
+  "license": "MIT",
+  "author": "Slipless Labs",
+  "homepage": "https://slipless.xyz",
+  "repository": { "type": "git", "url": "git+https://github.com/slipless-dex/oracle.git" },
+  "files": ["src", "foundry.toml", "remappings.txt", "README.md", "LICENSE"],
+  "scripts": { "build": "forge build", "test": "forge test -vv" }
+}
