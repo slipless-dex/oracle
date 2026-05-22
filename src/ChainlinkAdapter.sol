@@ -7,19 +7,11 @@ interface IAggregatorV3 {
         returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);
 }
 
-/**
- * @title ChainlinkAdapter
- * @notice Maps a Slipless `marketId` to a Chainlink feed. Returns a price
- *         normalised to a configured `priceScale` so engine math doesn't
- *         have to know about per-feed decimals.
- *
- *         Stale-price protection is a hard requirement: feeds with no
- *         update in `staleAfter` seconds revert.
- */
 contract ChainlinkAdapter {
     error FeedNotConfigured();
     error StalePrice();
     error NegativePrice();
+    error NotOwner();
 
     struct FeedConfig {
         IAggregatorV3 feed;
@@ -38,7 +30,7 @@ contract ChainlinkAdapter {
     }
 
     function setFeed(bytes32 marketId, IAggregatorV3 feed, uint8 priceDecimals, uint32 staleAfter) external {
-        require(msg.sender == owner, "Adapter: not owner");
+        if (msg.sender != owner) revert NotOwner();
         feeds[marketId] = FeedConfig({
             feed: feed,
             feedDecimals: feed.decimals(),
